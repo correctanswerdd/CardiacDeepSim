@@ -154,7 +154,7 @@ def load_lstm(path=None):
 
 @torch.no_grad()
 def lstm_simulate(model, data, start, future, warm_up=CYCLE_LEN):
-    """Algorithm 2 (proposed_prediction in lstm_neuralode_comparison.ipynb).
+    """Algorithm 2.
 
     The hidden state is warmed up on the true steps start-1 .. start+warm_up-2, then the rollout starts again
     from the true step start-1 and feeds every prediction back as the next input. Output (future, 576, 4);
@@ -238,7 +238,7 @@ def remap_attrs(x):
 
 @torch.no_grad()
 def node_simulate(models, data, start, n_cycles, seed=NODE_SEED):
-    """The Neural ODE rollout of lstm_neuralode_comparison.ipynb.
+    """The Neural ODE rollout.
 
     The recognition RNN reads data[start : start+1000] (each attribute rescaled to [-1, 1]) backwards in time,
     z0 is drawn from q(z0) with a fixed seed, and the ODE is solved on n_cycles * 500 time points.
@@ -262,6 +262,6 @@ def node_simulate(models, data, start, n_cycles, seed=NODE_SEED):
 
 def mse_per_attr(pred, data, start, length=CYCLE_LEN):
     """Eq. (9): mean squared error over one cycle (500 steps) and all 576 cells, each attribute rescaled to [-1, 1]
-    separately for prediction and truth (error comparison cell of lstm_neuralode_comparison.ipynb)."""
+    separately for prediction and truth."""
     return [float(np.mean((remap(pred[:length, :, k], -1, 1) - remap(data[start:start + length, :, k], -1, 1)) ** 2))
             for k in range(N_ATTR)]

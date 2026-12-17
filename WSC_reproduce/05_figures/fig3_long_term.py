@@ -1,6 +1,6 @@
 """Fig 3: LSTM-assisted simulation of Vm, Cai, CaSR and Cass for four cells, each from its own start step.
 
-(cell, start in the test set) as in lstm_neuralode_comparison.ipynb: (6, 21) at 1935, (12, 20) at 3657,
+(cell, start in the test set): (6, 21) at 1935, (12, 20) at 3657,
 (10, 14) at 3032, (1, 7) at 2067. Row 2 shows the cell's Vm over the first 6000 test steps with the start marked.
 
     python3 05_figures/fig3_long_term.py [--checkpoints checkpoints|outputs/03_train]

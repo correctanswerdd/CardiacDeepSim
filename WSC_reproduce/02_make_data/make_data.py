@@ -4,7 +4,7 @@ Reads the (54801, 24, 24, 4) simulation array, flattens the grid to 576 cells (c
 checks the 80/20 split lengths and the z-scored Vm range of the data set. The z-scoring and the 80/20 split
 are done where the data is used (common.py); this step only stores the flattened array.
 
-    python3 02_make_data/make_data.py   # outputs/01_simulate/output.pickle if step 01 was run, else published/
+    python3 02_make_data/make_data.py   # outputs/01_simulate/tissue_simulation.pickle if step 01 was run, else published/
     python3 02_make_data/make_data.py --source simulation|published
 """
 import argparse
@@ -22,7 +22,7 @@ parser = argparse.ArgumentParser()
 parser.add_argument("--source", choices=["auto", "simulation", "published"], default="auto")
 args = parser.parse_args()
 if args.source == "auto":
-    args.source = "simulation" if os.path.isfile(os.path.join(OUTPUTS, "01_simulate", "output.pickle")) else "published"
+    args.source = "simulation" if os.path.isfile(os.path.join(OUTPUTS, "01_simulate", "tissue_simulation.pickle")) else "published"
 print("source:", args.source)
 
 if args.source == "published":
@@ -34,9 +34,9 @@ if args.source == "published":
     if digest != PUBLISHED_DATA_SHA256:
         raise SystemExit(f"sha256 of {PUBLISHED_DATA} differs from the published file")
 else:
-    src = os.path.join(OUTPUTS, "01_simulate", "output.pickle")
+    src = os.path.join(OUTPUTS, "01_simulate", "tissue_simulation.pickle")
     if not os.path.isfile(src):
-        raise SystemExit("outputs/01_simulate/output.pickle is missing: run step 01, or use --source published")
+        raise SystemExit("outputs/01_simulate/tissue_simulation.pickle is missing: run step 01, or use --source published")
     digest = sha256(src)
 
 with open(src, "rb") as handle:
@@ -66,7 +66,7 @@ write_json(os.path.join(d, "dataset.json"), {
     "source": os.path.relpath(src, os.path.dirname(OUTPUTS)), "source_sha256": digest,
     "shape": list(data.shape), "attributes": ["Vm", "Cai", "CaSR", "Cass"],
     "check": found})
-print("wrote outputs/02_make_data/dataset.npy")
+print("wrote outputs/02_make_data/tissue_dataset.npy")
 if not ok:
     raise SystemExit("DATA CHECK FAILED: " + str(found))
 print("data check passed")

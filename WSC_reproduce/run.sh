@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Every step of the paper in Docker (see README.md). Run from any directory; outputs go to ./outputs/<step>/.
-#   ./run.sh simulate [--steps N] [--check]          step 01: cbcbeat simulation -> outputs/01_simulate/output.pickle
-#   ./run.sh make-data [--source simulation|published]  step 02: data set -> outputs/02_make_data/dataset.npy
+#   ./run.sh simulate [--steps N] [--check]          step 01: cbcbeat simulation -> outputs/01_simulate/tissue_simulation.pickle
+#   ./run.sh make-data [--source simulation|published]  step 02: data set -> outputs/02_make_data/tissue_dataset.npy
 #   ./run.sh train lstm|node [--seed 0]              step 03: retrain a model (GPU) -> outputs/03_train/
 #   ./run.sh evaluate table1 [--checkpoints DIR]     step 04: Table 1 -> outputs/04_evaluate/table1.{json,md}
 #   ./run.sh figures fig1_traces|fig2_vm_comparison|fig3_long_term|fig4_propagation [--checkpoints DIR]

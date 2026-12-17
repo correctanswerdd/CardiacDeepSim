@@ -116,8 +116,8 @@ for n, (timestep, (vs_, vs, vur)) in enumerate(solver.solve((0.0, dt * args.step
         break
 
 os.makedirs(os.path.join(ROOT, "outputs", "01_simulate"), exist_ok=True)
-# only a full run is written as output.pickle (the input of step 02); shorter runs get their own name
-name = "output.pickle" if args.steps == N_STEPS else f"output_{args.steps}steps.pickle"
+# only a full run is written as tissue_simulation.pickle (the input of step 02); shorter runs get their own name
+name = "tissue_simulation.pickle" if args.steps == N_STEPS else f"tissue_simulation_{args.steps}steps.pickle"
 out = os.path.join(ROOT, "outputs", "01_simulate", name)
 with open(out, "wb") as handle:
     pickle.dump(data, handle, protocol=pickle.HIGHEST_PROTOCOL)

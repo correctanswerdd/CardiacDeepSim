@@ -60,13 +60,13 @@ def write_json(path, obj):
 
 # ---------------------------------------------------------------- data
 
-DATASET = os.path.join(OUTPUTS, "02_make_data", "dataset.npy")
+DATASET = os.path.join(OUTPUTS, "02_make_data", "tissue_dataset.npy")
 
 
 def load_dataset():
     """The (54801, 576, 4) float64 array written by step 02 (cell index = row * 24 + column)."""
     if not os.path.isfile(DATASET):
-        raise SystemExit("outputs/02_make_data/dataset.npy is missing: run step 02 first (./run.sh make-data)")
+        raise SystemExit("outputs/02_make_data/tissue_dataset.npy is missing: run step 02 first (./run.sh make-data)")
     return np.load(DATASET)
 
 

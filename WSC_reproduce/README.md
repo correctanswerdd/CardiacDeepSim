@@ -29,15 +29,15 @@ Run from this folder, one command per step, in order:
 
 | Step | Script | Input | Output (`outputs/`) |
 |---|---|---|---|
-| 1 | `01_simulate/simulate.py` | none (cbcbeat simulation) | `01_simulate/output.pickle` |
-| 2 | `02_make_data/make_data.py` | `01_simulate/output.pickle` or `published/output0328-1.pickle` | `02_make_data/dataset.npy` |
-| 3 | `03_train/train_lstm.py` | `02_make_data/dataset.npy` | `03_train/LSTM.pt` |
-| 3 | `03_train/train_node.py` | `02_make_data/dataset.npy` | `03_train/NeuralODE.pt` |
-| 4 | `04_evaluate/table1.py` | `02_make_data/dataset.npy`, `checkpoints/` | `04_evaluate/table1.md`, `04_evaluate/table1.json` |
-| 5 | `05_figures/fig1_traces.py` | `02_make_data/dataset.npy` | `05_figures/fig1_trace_*.png` |
-| 5 | `05_figures/fig2_vm_comparison.py` | `02_make_data/dataset.npy`, `checkpoints/` | `05_figures/fig2_vm_comparison.png` |
-| 5 | `05_figures/fig3_long_term.py` | `02_make_data/dataset.npy`, `checkpoints/` | `05_figures/fig3_long_term.png` |
-| 5 | `05_figures/fig4_propagation.py` | `02_make_data/dataset.npy`, `checkpoints/` | `05_figures/fig4a_lstm.png`, `05_figures/fig4b_golden_standard.png` |
+| 1 | `01_simulate/simulate.py` | none (cbcbeat simulation) | `01_simulate/tissue_simulation.pickle` |
+| 2 | `02_make_data/make_data.py` | `01_simulate/tissue_simulation.pickle` or `published/output0328-1.pickle` | `02_make_data/tissue_dataset.npy` |
+| 3 | `03_train/train_lstm.py` | `02_make_data/tissue_dataset.npy` | `03_train/LSTM.pt` |
+| 3 | `03_train/train_node.py` | `02_make_data/tissue_dataset.npy` | `03_train/NeuralODE.pt` |
+| 4 | `04_evaluate/table1.py` | `02_make_data/tissue_dataset.npy`, `checkpoints/` | `04_evaluate/table1.md` |
+| 5 | `05_figures/fig1_traces.py` | `02_make_data/tissue_dataset.npy` | `05_figures/fig1_trace_*.png` |
+| 5 | `05_figures/fig2_vm_comparison.py` | `02_make_data/tissue_dataset.npy`, `checkpoints/` | `05_figures/fig2_vm_comparison.png` |
+| 5 | `05_figures/fig3_long_term.py` | `02_make_data/tissue_dataset.npy`, `checkpoints/` | `05_figures/fig3_long_term.png` |
+| 5 | `05_figures/fig4_propagation.py` | `02_make_data/tissue_dataset.npy`, `checkpoints/` | `05_figures/fig4a_lstm.png`, `05_figures/fig4b_golden_standard.png` |
 
 ## 3. Paper items
 

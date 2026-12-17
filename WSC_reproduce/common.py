@@ -16,7 +16,7 @@ CHECKPOINTS = os.path.join(ROOT, "checkpoints")
 
 # The paper's data set: 54801 time steps (dt = 1 ms) x 24 x 24 grid points x 4 attributes (Vm, Cai, CaSR, Cass).
 # File name of the data set in published/.
-PUBLISHED_DATA = "output0328-1.pickle"
+PUBLISHED_DATA = "tissue_simulation_paper.pickle"
 PUBLISHED_DATA_SHA256 = "6319557b0fbcdf7990ac78393f43901a7034646e6597025ba7950391f4dee35a"
 N_STEPS, GRID, N_ATTR = 54801, 24, 4
 N_CELLS = GRID * GRID

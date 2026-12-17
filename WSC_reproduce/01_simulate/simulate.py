@@ -21,7 +21,7 @@ from cbcbeat import *  # noqa: E402,F401,F403
 # (common.py needs torch, which is not in the simulation image, so the few constants are repeated here)
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 PUBLISHED = os.environ.get("PUBLISHED_DIR_IN_CONTAINER", os.path.join(ROOT, "published"))
-PUBLISHED_DATA = "output0328-1.pickle"
+PUBLISHED_DATA = "tissue_simulation_paper.pickle"
 N_STEPS = 54801
 
 parser = argparse.ArgumentParser()
@@ -117,7 +117,7 @@ for n, (timestep, (vs_, vs, vur)) in enumerate(solver.solve((0.0, dt * args.step
 
 os.makedirs(os.path.join(ROOT, "outputs", "01_simulate"), exist_ok=True)
 # only a full run is written as tissue_simulation.pickle (the input of step 02); shorter runs get their own name
-name = "tissue_simulation.pickle" if args.steps == N_STEPS else f"tissue_simulation_{args.steps}steps.pickle"
+name = "tissue_simulation.pickle" if args.steps == N_STEPS else "tissue_simulation_check.pickle"
 out = os.path.join(ROOT, "outputs", "01_simulate", name)
 with open(out, "wb") as handle:
     pickle.dump(data, handle, protocol=pickle.HIGHEST_PROTOCOL)

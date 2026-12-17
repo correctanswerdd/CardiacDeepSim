@@ -1,49 +1,51 @@
-# WSC 2023 复现
+# Deep-Learning-Assisted Cardiac Electrophysiology Simulation (WSC 2023): reproduce the paper table and figures
 
-论文：W. Dong, Y. Li, R. Zhu, "Deep-Learning-Assisted Cardiac Electrophysiology Simulation," *2023 Winter Simulation Conference (WSC)*, San Antonio, TX, 2023, pp. 758-769. https://doi.org/10.1109/WSC60868.2023.10408359
+## 1. Install
 
-## 1. 安装环境
+- Docker
+- bash (on Windows: Git Bash or WSL)
+- NVIDIA GPU for step 3
 
-- Docker（Windows 用 Docker Desktop）。
-- bash（Windows 用 Git Bash 或 WSL）。
-- 第 3 步用 NVIDIA GPU（Docker 要能用 `--gpus all`）。
+```
+docker build -f Dockerfile.sim -t cds-sim:2026-11 .
+docker build -t cds-torch:2026-11 .
+```
 
-第一次运行 `./run.sh` 时构建两个镜像：
+## 2. Steps
 
-| 镜像 | 文件 | 用在 |
-|---|---|---|
-| `cds-sim:2026-11` | `Dockerfile.sim` | 第 1 步 |
-| `cds-torch:2026-11` | `Dockerfile` + `requirements.txt` | 第 2 到 5 步 |
+Run from this folder, one command per step, in order:
 
-## 2. 按顺序的命令
-
-```bash
-# 第 1 步：仿真
+```
 ./run.sh simulate
-
-# 第 2 步：数据集
 ./run.sh make-data
-
-# 第 3 步：训练
 ./run.sh train lstm
 ./run.sh train node
-
-# 第 4 步：Table 1
 ./run.sh evaluate table1
-
-# 第 5 步：图
 ./run.sh figures fig1_traces
 ./run.sh figures fig2_vm_comparison
 ./run.sh figures fig3_long_term
 ./run.sh figures fig4_propagation
 ```
 
-## 3. 论文里每一项对应的脚本和输出
+| Step | Script | Input | Output (`outputs/`) |
+|---|---|---|---|
+| 1 | `01_simulate/simulate.py` | none (cbcbeat simulation) | `01_simulate/output.pickle` |
+| 2 | `02_make_data/make_data.py` | `01_simulate/output.pickle` or `published/output0328-1.pickle` | `02_make_data/dataset.npy` |
+| 3 | `03_train/train_lstm.py` | `02_make_data/dataset.npy` | `03_train/LSTM.pt` |
+| 3 | `03_train/train_node.py` | `02_make_data/dataset.npy` | `03_train/NeuralODE.pt` |
+| 4 | `04_evaluate/table1.py` | `02_make_data/dataset.npy`, `checkpoints/` | `04_evaluate/table1.md`, `04_evaluate/table1.json` |
+| 5 | `05_figures/fig1_traces.py` | `02_make_data/dataset.npy` | `05_figures/fig1_trace_*.png` |
+| 5 | `05_figures/fig2_vm_comparison.py` | `02_make_data/dataset.npy`, `checkpoints/` | `05_figures/fig2_vm_comparison.png` |
+| 5 | `05_figures/fig3_long_term.py` | `02_make_data/dataset.npy`, `checkpoints/` | `05_figures/fig3_long_term.png` |
+| 5 | `05_figures/fig4_propagation.py` | `02_make_data/dataset.npy`, `checkpoints/` | `05_figures/fig4a_lstm.png`, `05_figures/fig4b_golden_standard.png` |
 
-| 论文 | 脚本 | 输出 |
+## 3. Paper items
+
+| Paper item | Script | Output |
 |---|---|---|
-| Table 1 | `04_evaluate/table1.py` | `outputs/04_evaluate/table1.json`、`table1.md` |
-| Fig 1 | 流程图用 PPT 直接画；图里的 4 条波形：`05_figures/fig1_traces.py` | `outputs/05_figures/fig1_trace_{Vm,Cai,CaSR,Cass}.png` |
-| Fig 2 | `05_figures/fig2_vm_comparison.py` | `outputs/05_figures/fig2_vm_comparison.png` |
-| Fig 3 | `05_figures/fig3_long_term.py` | `outputs/05_figures/fig3_long_term.png` |
-| Fig 4 (a)、(b) | `05_figures/fig4_propagation.py` | `outputs/05_figures/fig4a_lstm.png`、`fig4b_golden_standard.png` |
+| Table 1 (MSE) | `04_evaluate/table1.py` | `04_evaluate/table1.md` |
+| Fig 1 (diagram) | Drawn directly in PPT | |
+| Fig 1 (signal traces) | `05_figures/fig1_traces.py` | `05_figures/fig1_trace_*.png` |
+| Fig 2 | `05_figures/fig2_vm_comparison.py` | `05_figures/fig2_vm_comparison.png` |
+| Fig 3 | `05_figures/fig3_long_term.py` | `05_figures/fig3_long_term.png` |
+| Fig 4 | `05_figures/fig4_propagation.py` | `05_figures/fig4a_lstm.png`, `05_figures/fig4b_golden_standard.png` |

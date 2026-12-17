@@ -4,7 +4,7 @@
 t is the step index in the test set; the absolute step in the data set is t + 43840. The colour scale is the
 range of the z-scored test Vm (-1.0850763396420926 to 3.24444338332082).
 
-    python3 05_figures/fig4_propagation.py
+    python3 05_figures/fig4_propagation.py [--checkpoints checkpoints|outputs/03_train]
 """
 import os
 import sys
@@ -15,12 +15,12 @@ import numpy as np
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 import _style  # noqa: E402,F401
 from _style import plt  # noqa: E402
-from common import load_lstm, lstm_simulate, out_dir, test_data  # noqa: E402
+from common import checkpoint_args, load_lstm, lstm_simulate, out_dir, test_data  # noqa: E402
 
 start = 160
 data = test_data()
 norm = mcolors.Normalize(vmin=data[:, :, 0].min(), vmax=data[:, :, 0].max())
-pred = lstm_simulate(load_lstm(), data, start, 24)
+pred = lstm_simulate(load_lstm(checkpoint_args().lstm), data, start, 24)
 times = [start + 2 * t for t in range(12)]
 grids = {"lstm": np.array([pred[t - start, :, 0].reshape(24, 24) for t in times]),
          "truth": np.array([data[t, :, 0].reshape(24, 24) for t in times])}

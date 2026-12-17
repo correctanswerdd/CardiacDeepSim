@@ -4,7 +4,7 @@
 #   ./run.sh make-data [--source simulation|published]  step 02: data set -> outputs/02_make_data/dataset.npy
 #   ./run.sh train lstm|node [--seed 0]              step 03: retrain a model (GPU) -> outputs/03_train/
 #   ./run.sh evaluate table1 [--checkpoints DIR]     step 04: Table 1 -> outputs/04_evaluate/table1.{json,md}
-#   ./run.sh figures fig1_traces|fig2_vm_comparison|fig3_long_term|fig4_propagation
+#   ./run.sh figures fig1_traces|fig2_vm_comparison|fig3_long_term|fig4_propagation [--checkpoints DIR]
 #                                                    step 05: one figure -> outputs/05_figures/
 # Images cds-sim:2026-11 (Dockerfile.sim) and cds-torch:2026-11 (Dockerfile) are built the first time.
 # The paper's data is read from ./published/ (PUBLISHED_DIR=<path> to use another folder).

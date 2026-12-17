@@ -3,7 +3,7 @@
 (cell, start in the test set) as in lstm_neuralode_comparison.ipynb: (6, 21) at 1935, (12, 20) at 3657,
 (10, 14) at 3032, (1, 7) at 2067. Row 2 shows the cell's Vm over the first 6000 test steps with the start marked.
 
-    python3 05_figures/fig3_long_term.py
+    python3 05_figures/fig3_long_term.py [--checkpoints checkpoints|outputs/03_train]
 """
 import os
 import sys
@@ -13,12 +13,12 @@ import numpy as np
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 import _style  # noqa: E402,F401
 from _style import plt  # noqa: E402
-from common import ATTRS, load_lstm, lstm_simulate, out_dir, remap, test_data  # noqa: E402
+from common import ATTRS, checkpoint_args, load_lstm, lstm_simulate, out_dir, remap, test_data  # noqa: E402
 
 show_data = [(6 * 24 + 21, 1935), (12 * 24 + 20, 3657), (10 * 24 + 14, 3032), (1 * 24 + 7, 2067)]
 vis = 2000
 data = test_data()
-model = load_lstm()
+model = load_lstm(checkpoint_args().lstm)
 
 fig, axs = plt.subplots(nrows=6, ncols=4, figsize=(10, 10))
 saved = {}

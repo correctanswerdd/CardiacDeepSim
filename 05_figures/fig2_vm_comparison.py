@@ -3,7 +3,7 @@
 Both models start at step 1 of the test set. The Neural ODE is solved
 for 12 cycles and its first 2000 steps are shown.
 
-    python3 05_figures/fig2_vm_comparison.py
+    python3 05_figures/fig2_vm_comparison.py [--checkpoints checkpoints|outputs/03_train]
 """
 import os
 import sys
@@ -13,12 +13,14 @@ import numpy as np
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 import _style  # noqa: E402,F401
 from _style import plt  # noqa: E402
-from common import load_lstm, load_node, lstm_simulate, node_simulate, out_dir, remap, test_data  # noqa: E402
+from common import (checkpoint_args, load_lstm, load_node, lstm_simulate, node_simulate, out_dir, remap,  # noqa: E402
+                    test_data)
 
+args = checkpoint_args()
 s, cell, length = 1, 12 * 24 + 20, 2000
 data = test_data()
-lstm = lstm_simulate(load_lstm(), data, s, length)[:, cell, 0]
-node = node_simulate(load_node(), data, s, n_cycles=12)[:length, cell, 0]
+lstm = lstm_simulate(load_lstm(args.lstm), data, s, length)[:, cell, 0]
+node = node_simulate(load_node(args.node), data, s, n_cycles=12)[:length, cell, 0]
 truth = data[s:s + length, cell, 0]
 
 d = out_dir("05_figures")

@@ -1,4 +1,5 @@
 """Shared code for steps 02-05: paths, data loading, normalisation, the two models and their rollouts."""
+import argparse
 import hashlib
 import json
 import os
@@ -93,6 +94,23 @@ def test_data():
     """The z-scored test set (10961, 576, 4) used by Table 1 and Fig 2-4."""
     _, test = split(load_dataset())
     return preprocess(test.copy())
+
+
+def checkpoint_args(description=None, extra=None):
+    """--checkpoints DIR: the folder with the two models, checkpoints/ (default) or outputs/03_train (step 03).
+
+    Returns the parsed arguments with args.lstm and args.node set to the model files.
+    """
+    parser = argparse.ArgumentParser(description=description)
+    parser.add_argument("--checkpoints", default="checkpoints")
+    if extra:
+        extra(parser)
+    args = parser.parse_args()
+    d = os.path.join(ROOT, args.checkpoints)
+    best = os.path.join(d, "LSTMbest.pt")
+    args.lstm = best if os.path.isfile(best) else os.path.join(d, "LSTM.pt")
+    args.node = os.path.join(d, "NeuralODE.pt")
+    return args
 
 
 # ---------------------------------------------------------------- LSTM-assisted simulation
